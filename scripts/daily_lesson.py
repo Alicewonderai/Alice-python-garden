@@ -17,7 +17,8 @@ def main():
     source_path = folder / "example.py"
     notes_path = folder / "README.md"
     if source_path.exists() or notes_path.exists():
-        raise SystemExit(f"Lesson already exists for {args.date}; refusing to overwrite it.")
+        print(f"Lesson already exists for {args.date}; leaving it unchanged.")
+        return
     source_path.write_text(example + "\n", encoding="utf-8")
     notes_path.write_text(
         f"# {title}\n\n**Date:** {args.date}\n\n{explanation}\n\n"
