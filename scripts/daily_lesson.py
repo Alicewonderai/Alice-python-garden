@@ -18,12 +18,12 @@ def main():
     notes_path = folder / "README.md"
     if source_path.exists() or notes_path.exists():
         raise SystemExit(f"Lesson already exists for {args.date}; refusing to overwrite it.")
-    source_path.write_text(example + "\\n", encoding="utf-8")
+    source_path.write_text(example + "\n", encoding="utf-8")
     notes_path.write_text(
-        f"# {title}\\n\\n**Date:** {args.date}\\n\\n{explanation}\\n\\n"
-        f"## Example\\n\\nRun the accompanying `example.py` file.\\n\\n"
-        f"## Practice challenge\\n\\n{challenge}\\n\\n"
-        "## Reflection\\n\\nWrite down what you changed, what happened, and one question you still have.\\n",
+        f"# {title}\n\n**Date:** {args.date}\n\n{explanation}\n\n"
+        f"## Example\n\nRun the accompanying `example.py` file.\n\n"
+        f"## Practice challenge\n\n{challenge}\n\n"
+        "## Reflection\n\nWrite down what you changed, what happened, and one question you still have.\n",
         encoding="utf-8",
     )
     print(f"Created {folder}")
