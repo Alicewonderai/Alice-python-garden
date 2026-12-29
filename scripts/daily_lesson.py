@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create one dated, compile-ready daily lesson for this learning repository."""
+"""Create one dated, compile-ready daily lesson; safe to run more than once."""
 from datetime import date
 from pathlib import Path
 import argparse
