@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create one dated, compile-ready daily lesson; safe to run more than once."""
+"""Create or complete one dated, compile-ready daily lesson; safe to run more than once."""
 from datetime import date
 from pathlib import Path
 import argparse
@@ -16,17 +16,17 @@ def main():
     folder.mkdir(parents=True, exist_ok=True)
     source_path = folder / "example.py"
     notes_path = folder / "README.md"
-    if source_path.exists() or notes_path.exists():
-        print(f"Lesson already exists for {args.date}; leaving it unchanged.")
-        return
-    source_path.write_text(example + "\n", encoding="utf-8")
-    notes_path.write_text(
-        f"# {title}\n\n**Date:** {args.date}\n\n{explanation}\n\n"
-        f"## Example\n\nRun the accompanying `example.py` file.\n\n"
-        f"## Practice challenge\n\n{challenge}\n\n"
-        "## Reflection\n\nWrite down what you changed, what happened, and one question you still have.\n",
-        encoding="utf-8",
-    )
+    if not source_path.exists():
+        source_path.write_text(example + "\n", encoding="utf-8")
+    if not notes_path.exists():
+        notes_path.write_text(
+            f"# {title}\n\n**Date:** {args.date}\n\n{explanation}\n\n"
+            f"## Example\n\nRun the accompanying `example.py` file.\n\n"
+            f"## Practice challenge\n\n{challenge}\n\n"
+            "## Reflection\n\nWrite down what you changed, what happened, and one question you still have.\n",
+            encoding="utf-8",
+        )
+    print(f"Ensured lesson files in {folder}")
     print(f"Created {folder}")
 
 if __name__ == "__main__":
