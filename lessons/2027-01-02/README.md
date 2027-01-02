@@ -1,17 +1,9 @@
-# Writing functions
+# Python Garden — 2 January 2027
 
-**Date:** 2027-01-02
+Today's theme: clean data transformations and dependable command-line programs.
 
-Use def to define a reusable function. Return sends a result back to the caller.
+- `collections_counter.py` explores frequency counting.
+- `csv_summary.py` validates and summarizes rows.
+- `pathlib_notes.md` records portable file-path habits.
 
-## Example
-
-Run the accompanying `example.py` file.
-
-## Practice challenge
-
-Write a typed function named cube that returns the cube of an integer.
-
-## Reflection
-
-Write down what you changed, what happened, and one question you still have.
+Run examples with Python 3.11+; use the standard library first.
