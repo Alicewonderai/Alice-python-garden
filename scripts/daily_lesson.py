@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Create any missing files for a dated, compile-ready lesson; safe to run more than once."""
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 import argparse
 
@@ -8,7 +9,7 @@ LESSONS = [["Variables and basic types","Python names refer to objects. Common b
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--date", default=date.today().isoformat())
+    parser.add_argument("--date", default=datetime.now(ZoneInfo("Asia/Tokyo")).date().isoformat())
     args = parser.parse_args()
     lesson_date = date.fromisoformat(args.date)
     title, explanation, example, challenge = LESSONS[lesson_date.toordinal() % len(LESSONS)]
