@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create or complete one dated, compile-ready daily lesson; safe to run more than once."""
+"""Create any missing files for a dated, compile-ready lesson; safe to run more than once."""
 from datetime import date
 from pathlib import Path
 import argparse
