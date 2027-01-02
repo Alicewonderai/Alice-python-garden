@@ -1,10 +1,12 @@
 # 🐍 Alice's Python Garden
 
+[![Daily lesson](https://github.com/Alicewonderai/Alice-python-garden/actions/workflows/daily-lesson.yml/badge.svg)](https://github.com/Alicewonderai/Alice-python-garden/actions/workflows/daily-lesson.yml)
+
 A little learning lab for Python fundamentals, practical scripts, mini-projects, and notes. Each lesson is meant to be readable, runnable, and useful as a stepping stone.
 
 ## 🌷 Start here
 
-- [Latest lesson · 2 January 2027](lessons/2027-01-02/README.md)
+- [Example lesson · 2 January 2027](lessons/2027-01-02/README.md)
 - [Lesson archive](lessons/)
 - [Practice exercises](practice/)
 
