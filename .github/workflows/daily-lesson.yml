@@ -35,8 +35,12 @@ jobs:
         run: python scripts/daily_lesson.py
 
       - name: Validate lesson
+        env:
+          PYTHONPYCACHEPREFIX: /tmp/alice-python-pycache
         run: |
           python -m py_compile lessons/$(TZ=Asia/Tokyo date +%F)/example.py
+          python -m unittest discover -s lessons/$(TZ=Asia/Tokyo date +%F) -p 'test_*.py' -v
+          python lessons/$(TZ=Asia/Tokyo date +%F)/example.py
 
       - name: Commit and push lesson
         run: |
